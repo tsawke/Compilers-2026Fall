@@ -1,3 +1,5 @@
+[English](README.en.md)
+
 # Compilers-2026Fall
 
 2026 年秋季编译原理课程资料，按讲义（Lecs）和实验（Labs）组织。
