@@ -1,0 +1,160 @@
+{
+  "environment": {
+    "node": "v24.18.0",
+    "typescript": "5.9.3",
+    "os": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "options": "--strict --noEmit --target es2020; types: []",
+    "fixtureSha256": "99332cb55dd27053af4e1f67790534c70a5bf6031335f702533325f2b14e9349"
+  },
+  "groupCount": 24,
+  "traces": 48,
+  "timedRounds": 6,
+  "validAndFaultyTokenBoundaries": 1448,
+  "controls": [
+    {
+      "expression": "renderId(\"0\")",
+      "expected": "ID-0",
+      "matchesTask": false,
+      "output": "ID-0"
+    },
+    {
+      "expression": "renderId(n.toString())",
+      "expected": "ID-17",
+      "matchesTask": true,
+      "output": "ID-17"
+    }
+  ],
+  "policies": [
+    {
+      "policy": "every-token",
+      "checks": 1448,
+      "validPrefixCount": 719,
+      "validPrefixesChecked": 719,
+      "falseRejects": 551,
+      "falseRejectionPercent": 76.63421418636996,
+      "rejectionPercentAmongChecked": 76.63421418636996,
+      "validTracesWithAnyFalseRejection": 24,
+      "faultyTracesDetected": 24,
+      "faultyTracesWithPrematureDiagnostic": 24,
+      "detectedBeforeEnd": 24,
+      "medianFirstTargetToken": 13,
+      "medianFirstTargetPercent": 43.333333333333336,
+      "medianTrailingTokensAtTarget": 17,
+      "timingMs": {
+        "median": 14012.416799999995,
+        "p25": 13765.1414,
+        "p75": 14287.157424999998
+      },
+      "byFamily": {
+        "syntax": {
+          "detected": 6,
+          "medianFirstTargetToken": 10.5,
+          "medianFirstTargetPercent": 37.48403575989783
+        },
+        "name": {
+          "detected": 6,
+          "medianFirstTargetToken": 14,
+          "medianFirstTargetPercent": 45.10416666666667
+        },
+        "member": {
+          "detected": 6,
+          "medianFirstTargetToken": 13,
+          "medianFirstTargetPercent": 43.333333333333336
+        },
+        "type": {
+          "detected": 6,
+          "medianFirstTargetToken": 10,
+          "medianFirstTargetPercent": 36.950549450549445
+        }
+      }
+    },
+    {
+      "policy": "statement-end",
+      "checks": 144,
+      "validPrefixCount": 719,
+      "validPrefixesChecked": 48,
+      "falseRejects": 0,
+      "falseRejectionPercent": 0,
+      "rejectionPercentAmongChecked": 0,
+      "validTracesWithAnyFalseRejection": 0,
+      "faultyTracesDetected": 24,
+      "faultyTracesWithPrematureDiagnostic": 0,
+      "detectedBeforeEnd": 24,
+      "medianFirstTargetToken": 14,
+      "medianFirstTargetPercent": 46.666666666666664,
+      "medianTrailingTokensAtTarget": 16,
+      "timingMs": {
+        "median": 1497.5391500000023,
+        "p25": 1451.2014500000041,
+        "p75": 1563.9833750000016
+      },
+      "byFamily": {
+        "syntax": {
+          "detected": 6,
+          "medianFirstTargetToken": 12,
+          "medianFirstTargetPercent": 42.78416347381865
+        },
+        "name": {
+          "detected": 6,
+          "medianFirstTargetToken": 15,
+          "medianFirstTargetPercent": 48.33333333333333
+        },
+        "member": {
+          "detected": 6,
+          "medianFirstTargetToken": 14,
+          "medianFirstTargetPercent": 46.666666666666664
+        },
+        "type": {
+          "detected": 6,
+          "medianFirstTargetToken": 11,
+          "medianFirstTargetPercent": 40.65934065934066
+        }
+      }
+    },
+    {
+      "policy": "file-end",
+      "checks": 48,
+      "validPrefixCount": 719,
+      "validPrefixesChecked": 0,
+      "falseRejects": 0,
+      "falseRejectionPercent": 0,
+      "rejectionPercentAmongChecked": null,
+      "validTracesWithAnyFalseRejection": 0,
+      "faultyTracesDetected": 24,
+      "faultyTracesWithPrematureDiagnostic": 0,
+      "detectedBeforeEnd": 0,
+      "medianFirstTargetToken": 30,
+      "medianFirstTargetPercent": 100,
+      "medianTrailingTokensAtTarget": 0,
+      "timingMs": {
+        "median": 476.5895999999975,
+        "p25": 471.95067500000187,
+        "p75": 479.3197749999945
+      },
+      "byFamily": {
+        "syntax": {
+          "detected": 6,
+          "medianFirstTargetToken": 28,
+          "medianFirstTargetPercent": 100
+        },
+        "name": {
+          "detected": 6,
+          "medianFirstTargetToken": 31,
+          "medianFirstTargetPercent": 100
+        },
+        "member": {
+          "detected": 6,
+          "medianFirstTargetToken": 30,
+          "medianFirstTargetPercent": 100
+        },
+        "type": {
+          "detected": 6,
+          "medianFirstTargetToken": 27,
+          "medianFirstTargetPercent": 100
+        }
+      }
+    }
+  ]
+}

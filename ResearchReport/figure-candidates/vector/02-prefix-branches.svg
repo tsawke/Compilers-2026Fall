@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1774" height="887" viewBox="0 0 1774 887" role="img">
+  <title>TypeScript prefix states and complete calls</title>
+  <desc>Three continuations yield a type error, a passing output ID-17, and a failing output ID-0.</desc>
+  <rect x="0" y="0" width="1774" height="887" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <g id="panels">
+    <rect x="435" y="24" width="478" height="827" rx="47" fill="#EBEFFB" stroke="none" stroke-width="0"/>
+    <path d="M 435 71 Q 435 24 482 24 H 866 Q 913 24 913 71 V 110 H 435 Z" fill="#DCE1F8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="952" y="24" width="801" height="827" rx="47" fill="#FFF7E8" stroke="none" stroke-width="0"/>
+    <path d="M 952 71 Q 952 24 999 24 H 1706 Q 1753 24 1753 71 V 110 H 952 Z" fill="#FBEFD4" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="498.00,65.05 519.50,76.55 498.00,88.05 476.50,76.55" fill="#DCE1F8" stroke="#10194E" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="498.00,55.16 519.50,66.66 498.00,78.16 476.50,66.66" fill="#DCE1F8" stroke="#10194E" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="498.00,45.50 519.50,57.00 498.00,68.50 476.50,57.00" fill="#DCE1F8" stroke="#10194E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 549 41 L 549 93" fill="none" stroke="#10194E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="575" y="82" fill="#10194E" font-family="Georgia, serif" font-size="45.00" font-weight="bold" text-anchor="start">Prefix states</text>
+    <path d="M 1012.4 55.0 l -14.399999999999999 12.0 l 14.399999999999999 12.0 M 1043.6 55.0 l 14.399999999999999 12.0 l -14.399999999999999 12.0 M 1034.0 45.400000000000006 L 1022.0 88.6" fill="none" stroke="#10194E" stroke-width="4.44" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1093 41 L 1093 93" fill="none" stroke="#10194E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1127" y="81" fill="#10194E" font-family="Georgia, serif" font-size="45.00" font-weight="bold" text-anchor="start">Complete calls</text>
+  </g>
+  <g id="tree-edges">
+    <path d="M 405 474 L 461 474" fill="none" stroke="#10194E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 492 313 H 461 V 692 H 492" fill="none" stroke="#10194E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="519.00,313.00 491.00,328.00 491.00,298.00" fill="#10194E" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <polygon points="519.00,692.00 491.00,707.00 491.00,677.00" fill="#10194E" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <path d="M 840 313 L 912 313" fill="none" stroke="#10194E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 967 214 H 912 V 447 H 967" fill="none" stroke="#10194E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 840 692 L 970 692" fill="none" stroke="#10194E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="993.00,214.00 964.00,229.50 964.00,198.50" fill="#10194E" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <polygon points="993.00,447.00 964.00,462.50 964.00,431.50" fill="#10194E" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <polygon points="993.00,692.00 964.00,707.50 964.00,676.50" fill="#10194E" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+  </g>
+  <g id="prefix-states">
+    <rect x="39" y="406" width="366" height="136" rx="22" fill="#FFFFFF" stroke="#10194E" stroke-width="4.3"/>
+    <rect x="51" y="411" width="15" height="126" rx="6" fill="#BCC6F2" stroke="none" stroke-width="0"/>
+    <text x="229.0" y="491.0" fill="#101521" font-family="Consolas, monospace" font-size="60.00" font-weight="bold" text-anchor="middle">renderId(</text>
+    <rect x="519" y="241" width="322" height="109" rx="22" fill="#FFFFFF" stroke="#10194E" stroke-width="4.3"/>
+    <rect x="531" y="246" width="15" height="99" rx="6" fill="#BCC6F2" stroke="none" stroke-width="0"/>
+    <text x="687.0" y="312.5" fill="#101521" font-family="Consolas, monospace" font-size="49.00" font-weight="bold" text-anchor="middle">renderId(n</text>
+    <rect x="519" y="630" width="322" height="123" rx="22" fill="#FFFFFF" stroke="#10194E" stroke-width="4.3"/>
+    <rect x="531" y="635" width="15" height="113" rx="6" fill="#BCC6F2" stroke="none" stroke-width="0"/>
+    <text x="687.0" y="708.5" fill="#101521" font-family="Consolas, monospace" font-size="41.83" font-weight="bold" text-anchor="middle">renderId("0"</text>
+    <path d="M 521 350 H 839 V 390 Q 839 412 817 412 H 543 Q 521 412 521 390 Z" fill="#D6F3E6" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 519 350 V 388 Q 519 412 543 412 H 817 Q 841 412 841 388 V 350" fill="none" stroke="#006D60" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 520 350 L 840 350" fill="none" stroke="#65AAA0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 571 396 C 575 383 572 378 569 373 M 574 388 C 578 378 581 376 587 373" fill="none" stroke="#006D60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 571 384 Q 555 385 553 369 Q 572 368 571 384 Z M 573 382 Q 572 366 592 364 Q 590 386 573 382 Z" fill="#006D60" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="604" y="391" fill="#075A55" font-family="Arial, sans-serif" font-size="36.00" font-weight="bold" text-anchor="start">Viable prefix</text>
+  </g>
+  <g id="type-error">
+    <rect x="993" y="140" width="726" height="167" rx="22" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <rect x="1005" y="145" width="16" height="83" rx="5" fill="#BCC6F2" stroke="none" stroke-width="0"/>
+    <path d="M 993 226 H 1719 V 285 Q 1719 307 1697 307 H 1015 Q 993 307 993 285 Z" fill="#FAD7CE" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="993" y="140" width="726" height="167" rx="22" fill="none" stroke="#10194E" stroke-width="4.4"/>
+    <text x="1044" y="200" fill="#101521" font-family="Consolas, monospace" font-size="57.00" font-weight="bold" text-anchor="start">renderId(n)</text>
+    <circle cx="1072" cy="266.5" r="26" fill="#9E2E15" stroke="none" stroke-width="0"/>
+    <path d="M 1062.5 257.0 L 1081.5 276.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1062.5 276.0 L 1081.5 257.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1133 242.5 L 1133 290.5" fill="none" stroke="#9E2E15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1166" y="281.5" fill="#9E2E15" font-family="Arial, sans-serif" font-size="48.00" font-weight="bold" text-anchor="start">Type error</text>
+  </g>
+  <g id="passing-test">
+    <rect x="993" y="367" width="726" height="168" rx="22" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <rect x="1005" y="372" width="16" height="83" rx="5" fill="#BCC6F2" stroke="none" stroke-width="0"/>
+    <path d="M 993 453 H 1719 V 513 Q 1719 535 1697 535 H 1015 Q 993 535 993 513 Z" fill="#D6F3E6" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="993" y="367" width="726" height="168" rx="22" fill="none" stroke="#10194E" stroke-width="4.4"/>
+    <text x="1044" y="427" fill="#101521" font-family="Consolas, monospace" font-size="53.74" font-weight="bold" text-anchor="start">renderId(n.toString())</text>
+    <circle cx="1072" cy="494.0" r="26" fill="#006D60" stroke="none" stroke-width="0"/>
+    <path d="M 1058.66 494.0 l 8.99 9.28 l 18.56 -19.720000000000002" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1133 470.0 L 1133 518.0" fill="none" stroke="#006D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1166" y="509.0" fill="#006D60" font-family="Arial, sans-serif" font-size="48.00" font-weight="bold" text-anchor="start">Test passes</text>
+    <path d="M 1498 469.0 L 1498 519.0" fill="none" stroke="#006D60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1536" y="467.0" width="154" height="54" rx="23" fill="#F5FCF9" stroke="#006D60" stroke-width="3"/>
+    <text x="1613" y="506.0" fill="#006D60" font-family="Consolas, monospace" font-size="37.00" font-weight="bold" text-anchor="middle">ID-17</text>
+  </g>
+  <g id="failing-test">
+    <rect x="993" y="610" width="726" height="177" rx="22" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <rect x="1005" y="615" width="16" height="83" rx="5" fill="#BCC6F2" stroke="none" stroke-width="0"/>
+    <path d="M 993 696 H 1719 V 765 Q 1719 787 1697 787 H 1015 Q 993 787 993 765 Z" fill="#FBEFD2" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="993" y="610" width="726" height="177" rx="22" fill="none" stroke="#10194E" stroke-width="4.4"/>
+    <text x="1044" y="670" fill="#101521" font-family="Consolas, monospace" font-size="57.00" font-weight="bold" text-anchor="start">renderId("0")</text>
+    <path d="M 1067 717.5 Q 1073 707.5 1079 717.5 L 1101 755.5 Q 1107 766.5 1096 766.5 H 1050 Q 1039 766.5 1045 755.5 Z" fill="#B56B00" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1073 732.5 L 1073 745.5" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1073" cy="755.5" r="3.5" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <path d="M 1133 717.5 L 1133 765.5" fill="none" stroke="#9C5700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1166" y="756.5" fill="#9C5700" font-family="Arial, sans-serif" font-size="48.00" font-weight="bold" text-anchor="start">Test fails</text>
+    <path d="M 1498 716.5 L 1498 766.5" fill="none" stroke="#9C5700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1536" y="714.5" width="154" height="54" rx="23" fill="#FFFBF1" stroke="#9C5700" stroke-width="3"/>
+    <text x="1613" y="753.5" fill="#9C5700" font-family="Consolas, monospace" font-size="37.00" font-weight="bold" text-anchor="middle">ID-0</text>
+  </g>
+</svg>

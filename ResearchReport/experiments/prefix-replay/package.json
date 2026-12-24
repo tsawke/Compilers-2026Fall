@@ -1,0 +1,8 @@
+{
+  "name": "cs323-prefix-replay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline TypeScript lexical-prefix replay",
+  "scripts": {"replay": "node replay.cjs"},
+  "dependencies": {"typescript": "5.9.3"}
+}

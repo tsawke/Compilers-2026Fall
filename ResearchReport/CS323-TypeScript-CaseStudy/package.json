@@ -1,0 +1,11 @@
+{
+  "name": "cs323-typescript-case-study",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node verify.cjs"
+  },
+  "dependencies": {
+    "typescript": "5.9.3"
+  }
+}

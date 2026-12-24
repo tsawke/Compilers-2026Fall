@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1774" height="887" viewBox="0 0 1774 887" role="img">
+  <title>Intervention points along generation</title>
+  <desc>Token filtering rejects a candidate, checkpoint feedback can resume from an earlier prefix, and post-generation feedback compiles a completed file.</desc>
+  <rect x="0" y="0" width="1774" height="887" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <g id="token-filtering-panel">
+    <rect x="17" y="102" width="1742" height="226" rx="31" fill="#E9EEFC" stroke="none" stroke-width="0"/>
+    <rect x="29" y="116" width="379" height="198" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <path d="M 425 127 L 425 303" fill="none" stroke="#A8B6D8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="163" y="210" fill="#0C1936" font-family="Georgia, serif" font-size="42.00" font-weight="bold" text-anchor="start">Token</text>
+    <text x="163" y="256" fill="#0C1936" font-family="Georgia, serif" font-size="42.00" font-weight="bold" text-anchor="start">filtering</text>
+  </g>
+  <g id="checkpoint-feedback-panel">
+    <rect x="17" y="354" width="1742" height="232" rx="31" fill="#E7F6F6" stroke="none" stroke-width="0"/>
+    <rect x="29" y="368" width="379" height="204" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <path d="M 425 379 L 425 561" fill="none" stroke="#90BEC2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="163" y="451" fill="#0C1936" font-family="Georgia, serif" font-size="40.07" font-weight="bold" text-anchor="start">Checkpoint</text>
+    <text x="163" y="497" fill="#0C1936" font-family="Georgia, serif" font-size="42.00" font-weight="bold" text-anchor="start">feedback</text>
+  </g>
+  <g id="post-generation-feedback-panel">
+    <rect x="17" y="611" width="1742" height="224" rx="31" fill="#FFF4E8" stroke="none" stroke-width="0"/>
+    <rect x="29" y="625" width="379" height="196" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <path d="M 425 636 L 425 810" fill="none" stroke="#E9C7A1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="163" y="685" fill="#0C1936" font-family="Georgia, serif" font-size="42.00" font-weight="bold" text-anchor="start">Post-</text>
+    <text x="163" y="731" fill="#0C1936" font-family="Georgia, serif" font-size="41.95" font-weight="bold" text-anchor="start">generation</text>
+    <text x="163" y="777" fill="#0C1936" font-family="Georgia, serif" font-size="42.00" font-weight="bold" text-anchor="start">feedback</text>
+  </g>
+  <g id="lane-icons">
+    <rect x="85" y="187" width="56" height="49" rx="9" fill="#B6C3F3" stroke="#10194E" stroke-width="4.5"/>
+    <rect x="61" y="206" width="56" height="49" rx="10" fill="#D1D9F8" stroke="#10194E" stroke-width="4.5"/>
+    <polygon points="100.00,460.05 140.50,481.55 100.00,503.05 59.50,481.55" fill="#C6E7E5" stroke="#075A55" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="100.00,441.56 140.50,463.06 100.00,484.56 59.50,463.06" fill="#C6E7E5" stroke="#075A55" stroke-width="4.5" stroke-linejoin="round"/>
+    <polygon points="100.00,423.50 140.50,445.00 100.00,466.50 59.50,445.00" fill="#C6E7E5" stroke="#075A55" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M 65 675 H 107 L 133 699 V 756 Q 133 766 123 766 H 65 Q 54 766 54 755 V 686 Q 54 675 65 675 Z" fill="#FCECD5" stroke="#B46B1B" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 107 676 V 690 Q 107 700 117 700 H 133" fill="none" stroke="#B46B1B" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 80.35 718.5 l -12.600000000000001 10.5 l 12.600000000000001 10.5 M 107.65 718.5 l 12.600000000000001 10.5 l -12.600000000000001 10.5 M 99.25 710.1 L 88.75 747.9" fill="none" stroke="#B46B1B" stroke-width="3.8850000000000002" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="token-filtering">
+    <path d="M 446 249 L 1716 249" fill="none" stroke="#10194E" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1733.00,249.00 1705.00,262.50 1705.00,235.50" fill="#10194E" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <rect x="498" y="219" width="86" height="60" rx="14" fill="#F5F7FD" stroke="#10194E" stroke-width="3.4"/>
+    <text x="541.0" y="260" fill="#10194E" font-family="Consolas, monospace" font-size="39.00" font-weight="bold" text-anchor="middle">&lt;s&gt;</text>
+    <rect x="705" y="219" width="105" height="60" rx="14" fill="#F5F7FD" stroke="#10194E" stroke-width="3.4"/>
+    <text x="757.5" y="260" fill="#10194E" font-family="Consolas, monospace" font-size="39.00" font-weight="bold" text-anchor="middle">def</text>
+    <rect x="884" y="219" width="76" height="60" rx="14" fill="#F5F7FD" stroke="#10194E" stroke-width="3.4"/>
+    <text x="922.0" y="260" fill="#10194E" font-family="Consolas, monospace" font-size="39.00" font-weight="bold" text-anchor="middle">f</text>
+    <rect x="1040" y="219" width="76" height="60" rx="14" fill="#F5F7FD" stroke="#10194E" stroke-width="3.4"/>
+    <text x="1078.0" y="260" fill="#10194E" font-family="Consolas, monospace" font-size="39.00" font-weight="bold" text-anchor="middle">(</text>
+    <rect x="1183" y="219" width="76" height="60" rx="14" fill="#F5F7FD" stroke="#10194E" stroke-width="3.4"/>
+    <text x="1221.0" y="260" fill="#10194E" font-family="Consolas, monospace" font-size="39.00" font-weight="bold" text-anchor="middle">)</text>
+    <rect x="1324" y="219" width="81" height="60" rx="14" fill="#F5F7FD" stroke="#10194E" stroke-width="3.4"/>
+    <text x="1364.5" y="260" fill="#10194E" font-family="Consolas, monospace" font-size="39.00" font-weight="bold" text-anchor="middle">:</text>
+    <circle cx="642" cy="249" r="13.2" fill="#FFFFFF" stroke="#10194E" stroke-width="3.2"/>
+    <path d="M 784 145 H 675 C 646 150 642 182 642 211" fill="none" stroke="#9E2E15" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 10"/>
+    <polygon points="642.00,235.00 630.50,213.00 653.50,213.00" fill="#9E2E15" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <rect x="677" y="113" width="75" height="63" rx="12" fill="#FBE0D8" stroke="#9E2E15" stroke-width="3.7"/>
+    <path d="M 702 133 L 726 157" fill="none" stroke="#9E2E15" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 702 157 L 726 133" fill="none" stroke="#9E2E15" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="782" y="115" width="308" height="56" rx="17" fill="#FBE2DB" stroke="none" stroke-width="0"/>
+    <text x="936" y="154" fill="#9E2E15" font-family="Arial, sans-serif" font-size="34.00" font-weight="bold" text-anchor="middle">Reject candidate</text>
+  </g>
+  <g id="checkpoint-feedback">
+    <path d="M 446 458 L 1716 458" fill="none" stroke="#10194E" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1733.00,458.00 1705.00,471.50 1705.00,444.50" fill="#10194E" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <rect x="536" y="431" width="374" height="53" rx="12" fill="#D3E9EB" stroke="#075A55" stroke-width="3.5"/>
+    <path d="M 641 434 L 641 482" fill="none" stroke="#6DA6AE" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 727 434 L 727 482" fill="none" stroke="#6DA6AE" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 812 434 L 812 482" fill="none" stroke="#6DA6AE" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="589" y="467" fill="#10194E" font-family="Consolas, monospace" font-size="32.00" font-weight="bold" text-anchor="middle">def</text>
+    <text x="684" y="467" fill="#10194E" font-family="Consolas, monospace" font-size="32.00" font-weight="bold" text-anchor="middle">f</text>
+    <text x="770" y="467" fill="#10194E" font-family="Consolas, monospace" font-size="32.00" font-weight="bold" text-anchor="middle">(</text>
+    <text x="861" y="467" fill="#10194E" font-family="Consolas, monospace" font-size="32.00" font-weight="bold" text-anchor="middle">...</text>
+    <path d="M 978 511 C 953 532 886 543 779 543 C 672 543 589 534 569 506" fill="none" stroke="#006D60" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="562.00,483.00 583.33,502.42 560.15,511.79" fill="#006D60" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <polygon points="1028.00,355.00 1142.00,458.00 1028.00,562.00 914.00,458.00" fill="#E0DDF9" stroke="#10194E" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M 1015.26 399.2 l -11.76 9.8 l 11.76 9.8 M 1040.74 399.2 l 11.76 9.8 l -11.76 9.8 M 1032.9 391.36 L 1023.1 426.64" fill="none" stroke="#514BB1" stroke-width="3.626" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1028" y="463" fill="#10194E" font-family="Arial, sans-serif" font-size="33.00" font-weight="bold" text-anchor="middle">Compile</text>
+    <text x="1028" y="498" fill="#10194E" font-family="Arial, sans-serif" font-size="33.00" font-weight="bold" text-anchor="middle">prefix</text>
+    <rect x="651" y="546" width="272" height="44" rx="15" fill="#C5EEEA" stroke="none" stroke-width="0"/>
+    <text x="787" y="579" fill="#075A55" font-family="Arial, sans-serif" font-size="33.00" font-weight="bold" text-anchor="middle">Resume earlier</text>
+  </g>
+  <g id="post-generation-feedback">
+    <path d="M 446 718 L 1430 718" fill="none" stroke="#10194E" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1428 718 L 1717 718" fill="none" stroke="#006D60" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1739.00,718.00 1709.00,732.50 1709.00,703.50" fill="#006D60" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+    <rect x="498" y="687" width="795" height="59" rx="12" fill="#FCE8C8" stroke="#B76A13" stroke-width="3.7"/>
+    <path d="M 612 689 L 612 744" fill="none" stroke="#DDAA63" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 708 689 L 708 744" fill="none" stroke="#DDAA63" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 800 689 L 800 744" fill="none" stroke="#DDAA63" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 899 689 L 899 744" fill="none" stroke="#DDAA63" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 992 689 L 992 744" fill="none" stroke="#DDAA63" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1089 689 L 1089 744" fill="none" stroke="#DDAA63" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="555" y="727" fill="#5C2D19" font-family="Consolas, monospace" font-size="33.00" font-weight="bold" text-anchor="middle">def</text>
+    <text x="660" y="727" fill="#5C2D19" font-family="Consolas, monospace" font-size="33.00" font-weight="bold" text-anchor="middle">f</text>
+    <text x="753" y="727" fill="#5C2D19" font-family="Consolas, monospace" font-size="33.00" font-weight="bold" text-anchor="middle">(</text>
+    <text x="849" y="727" fill="#5C2D19" font-family="Consolas, monospace" font-size="33.00" font-weight="bold" text-anchor="middle">...</text>
+    <text x="945" y="727" fill="#5C2D19" font-family="Consolas, monospace" font-size="33.00" font-weight="bold" text-anchor="middle">)</text>
+    <text x="1040" y="727" fill="#5C2D19" font-family="Consolas, monospace" font-size="33.00" font-weight="bold" text-anchor="middle">:</text>
+    <text x="1141" y="727" fill="#5C2D19" font-family="Consolas, monospace" font-size="33.00" font-weight="bold" text-anchor="middle">...</text>
+    <polygon points="1315.00,616.00 1429.00,718.00 1315.00,823.00 1201.00,718.00" fill="#E0DDF9" stroke="#10194E" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M 1302.26 658.2 l -11.76 9.8 l 11.76 9.8 M 1327.74 658.2 l 11.76 9.8 l -11.76 9.8 M 1319.9 650.36 L 1310.1 685.64" fill="none" stroke="#514BB1" stroke-width="3.626" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1315" y="725" fill="#10194E" font-family="Arial, sans-serif" font-size="33.00" font-weight="bold" text-anchor="middle">Compile</text>
+    <text x="1315" y="761" fill="#10194E" font-family="Arial, sans-serif" font-size="33.00" font-weight="bold" text-anchor="middle">file</text>
+    <rect x="1431" y="730" width="277" height="48" rx="15" fill="#CAEDEB" stroke="none" stroke-width="0"/>
+    <text x="1570" y="764" fill="#075A55" font-family="Arial, sans-serif" font-size="32.00" font-weight="bold" text-anchor="middle">Repair if needed</text>
+  </g>
+</svg>

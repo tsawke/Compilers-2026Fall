@@ -100,3 +100,14 @@ temp/
 *.pth
 *.safetensors
 *.lnk
+
+# Local originals containing personal information
+/Assignments/CS323 - 2026Fall - Written Assignment - 1.md
+/Assignments/CS323 - 2026Fall - Written Assignment - 2.md
+/Assignments/CS323 - 2026Fall - Written Assignment - 3.md
+/Assignments/CS323 - 2026Fall - Written Assignment - 4.md
+/Lecs/CS323_Chapter0(1).pdf
+/Lecs/CS323_Chapter1_Finite_Automata.pdf
+/ResearchReport/Desktop_Archive_20261206/CS323_Research_Report___From_Grammar_to_Types.pdf
+/ResearchReport/main.tex
+/ResearchReport/research-report.pdf

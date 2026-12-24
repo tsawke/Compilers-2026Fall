@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1774" height="887" viewBox="0 0 1774 887" role="img">
+  <title>Static checks and execution</title>
+  <desc>Syntax, names, and types are grouped under static checks. Behavior is checked through execution.</desc>
+  <rect x="0" y="0" width="1774" height="887" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <g id="phase-panels">
+    <rect x="13" y="280" width="1279" height="483" rx="45" fill="#E8EAFB" stroke="#A1ADE9" stroke-width="4"/>
+    <path d="M 106 282 Q 106 239 148 239 H 1185 Q 1228 239 1228 282" fill="#E8EAFB" stroke="#445592" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 446 186 H 891 A 49 49 0 0 1 891 284 H 698 Q 674 284 667 266 Q 658 284 636 284 H 446 A 49 49 0 0 1 446 186 Z" fill="#D8DDF8" stroke="#445592" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1310" y="245" width="451" height="518" rx="40" fill="#E2F2F0" stroke="#58B4A9" stroke-width="4"/>
+    <rect x="1344" y="195" width="377" height="89" rx="36" fill="#CFEEEA" stroke="#119080" stroke-width="4"/>
+    <text x="668" y="253" fill="#0C1936" font-family="Georgia, serif" font-size="64.00" font-weight="bold" text-anchor="middle">Static checks</text>
+    <text x="1533" y="257" fill="#0C1936" font-family="Georgia, serif" font-size="61.00" font-weight="bold" text-anchor="middle">Execution</text>
+  </g>
+  <g id="stage-connectors">
+    <path d="M 423 522 L 453 522" fill="none" stroke="#0C1936" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 446 510 L 458 522 L 446 534" fill="none" stroke="#0C1936" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 851 522 L 886 522" fill="none" stroke="#0C1936" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 879 510 L 891 522 L 879 534" fill="none" stroke="#0C1936" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1290 522 L 1324 522" fill="none" stroke="#0C1936" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1317 510 L 1329 522 L 1317 534" fill="none" stroke="#0C1936" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="syntax">
+    <rect x="41" y="339" width="382" height="384" rx="37" fill="#FFFFFF" stroke="#445592" stroke-width="4"/>
+    <rect x="52" y="350" width="360" height="81" rx="20" fill="#D2D7F7" stroke="none" stroke-width="0"/>
+    <text x="232.0" y="405" fill="#0C1936" font-family="Georgia, serif" font-size="52.00" font-weight="bold" text-anchor="middle">Syntax</text>
+    <path d="M 62 629 L 402 629" fill="none" stroke="#C8CDDA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="232.0" y="681" fill="#0C1936" font-family="Georgia, serif" font-size="37.00" font-weight="normal" text-anchor="middle">Accepted parse</text>
+    <path d="M 231 478 L 167 573" fill="none" stroke="#0C1936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 231 478 L 294 573" fill="none" stroke="#0C1936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="231" cy="480" r="27" fill="#B7C0F1" stroke="#0C1936" stroke-width="4.5"/>
+    <circle cx="167" cy="573" r="23" fill="#E9E9FC" stroke="#0C1936" stroke-width="4.5"/>
+    <circle cx="294" cy="573" r="23" fill="#E9E9FC" stroke="#0C1936" stroke-width="4.5"/>
+  </g>
+  <g id="names">
+    <rect x="462" y="339" width="390" height="384" rx="37" fill="#FFFFFF" stroke="#445592" stroke-width="4"/>
+    <rect x="473" y="350" width="368" height="81" rx="20" fill="#FCE8C8" stroke="none" stroke-width="0"/>
+    <text x="657.0" y="405" fill="#0C1936" font-family="Georgia, serif" font-size="52.00" font-weight="bold" text-anchor="middle">Names</text>
+    <path d="M 483 629 L 831 629" fill="none" stroke="#C8CDDA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="657.0" y="681" fill="#0C1936" font-family="Georgia, serif" font-size="37.00" font-weight="normal" text-anchor="middle">Visible declarations</text>
+    <rect x="519" y="465" width="283" height="124" rx="13" fill="#FFFFFF" stroke="#0C1936" stroke-width="3.7"/>
+    <path d="M 519 527 L 802 527" fill="none" stroke="#0C1936" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 607 466 L 607 588" fill="none" stroke="#0C1936" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="564" cy="498" r="15" fill="#069989" stroke="#0C1936" stroke-width="4"/>
+    <circle cx="564" cy="557" r="15" fill="#C1EBE4" stroke="#0C1936" stroke-width="4"/>
+    <rect x="688" y="482" width="89" height="30" rx="8" fill="#BCC5F5" stroke="#0C1936" stroke-width="3.3"/>
+    <rect x="688" y="543" width="89" height="29" rx="8" fill="#E8E8FC" stroke="#0C1936" stroke-width="3.3"/>
+    <path d="M 582 558 C 638 556 615 501 669 498" fill="none" stroke="#008D7F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="685.00,498.00 664.00,510.50 664.00,485.50" fill="#008D7F" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+  </g>
+  <g id="types">
+    <rect x="896" y="339" width="378" height="384" rx="37" fill="#FFFFFF" stroke="#445592" stroke-width="4"/>
+    <rect x="907" y="350" width="356" height="81" rx="20" fill="#D2D7F7" stroke="none" stroke-width="0"/>
+    <text x="1085.0" y="405" fill="#0C1936" font-family="Georgia, serif" font-size="52.00" font-weight="bold" text-anchor="middle">Types</text>
+    <path d="M 917 629 L 1253 629" fill="none" stroke="#C8CDDA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1085.0" y="681" fill="#0C1936" font-family="Georgia, serif" font-size="34.69" font-weight="normal" text-anchor="middle">Assignable expression</text>
+    <rect x="947" y="485" width="89" height="86" rx="19" fill="#D7DDF9" stroke="#0C1936" stroke-width="4.1"/>
+    <rect x="1134" y="485" width="90" height="86" rx="19" fill="#FCE2B9" stroke="#0C1936" stroke-width="4.1"/>
+    <path d="M 1040 528 L 1110 528" fill="none" stroke="#008B7D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="1129.00,528.00 1106.00,541.50 1106.00,514.50" fill="#008B7D" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+  </g>
+  <g id="behavior">
+    <rect x="1340" y="339" width="400" height="384" rx="37" fill="#FFFFFF" stroke="#9E2E15" stroke-width="4"/>
+    <rect x="1351" y="350" width="378" height="81" rx="20" fill="#F5CFC0" stroke="none" stroke-width="0"/>
+    <text x="1540.0" y="405" fill="#0C1936" font-family="Georgia, serif" font-size="52.00" font-weight="bold" text-anchor="middle">Behavior</text>
+    <path d="M 1361 629 L 1719 629" fill="none" stroke="#C8CDDA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1540.0" y="681" fill="#0C1936" font-family="Georgia, serif" font-size="37.00" font-weight="normal" text-anchor="middle">Required result</text>
+    <path d="M 1418 528 L 1660 528" fill="none" stroke="#445592" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1373" y="495" width="97" height="67" rx="15" fill="#D6DCF8" stroke="#0C1936" stroke-width="4"/>
+    <rect x="1613" y="495" width="97" height="67" rx="15" fill="#FCE3BA" stroke="#0C1936" stroke-width="4"/>
+    <circle cx="1541" cy="529" r="29" fill="#FFFFFF" stroke="#0E8D31" stroke-width="4.8"/>
+    <path d="M 1527.2 528 l 9.3 9.6 l 19.2 -20.400000000000002" fill="none" stroke="#0E8D31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

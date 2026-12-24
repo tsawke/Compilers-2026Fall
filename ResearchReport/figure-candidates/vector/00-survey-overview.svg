@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1774" height="887" viewBox="0 0 1774 887" role="img">
+  <title>Reading map for compiler-guided code generation</title>
+  <desc>Scope and prefix viability frame two complementary topics: compiler checks, and how decoding and search use those checks. The TypeScript case study and published evaluations support the design and evaluation discussion.</desc>
+  <rect x="0" y="0" width="1774" height="887" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <g id="connections">
+    <path d="M 887 151 L 887 228" fill="none" stroke="#445592" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 555 385 C 622 385 641 392 714 392" fill="none" stroke="#14685D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1060 392 C 1134 392 1152 385 1219 385" fill="none" stroke="#915700" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 887 548 L 887 604" fill="none" stroke="#624985" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 887 756 L 887 779" fill="none" stroke="#624985" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="887.00,776.00 877.00,758.00 897.00,758.00" fill="#624985" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+  </g>
+  <g id="scope-prefix-viability">
+    <rect x="364" y="23" width="1046" height="128" rx="33" fill="#E9EEFA" stroke="none" stroke-width="0"/>
+    <rect x="399" y="45" width="130" height="48" rx="24" fill="#445592" stroke="none" stroke-width="0"/>
+    <text x="464.0" y="78" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="27.00" font-weight="bold" text-anchor="middle">§§ 2–3</text>
+    <text x="549" y="79" fill="#0C1936" font-family="Georgia, serif" font-size="41.00" font-weight="bold" text-anchor="start">Scope and prefix viability</text>
+    <text x="549" y="123" fill="#0C1936" font-family="Arial, sans-serif" font-size="32.00" font-weight="normal" text-anchor="start">Can an unfinished program still meet the constraint?</text>
+  </g>
+  <g id="compiler-guidance">
+    <rect x="27" y="188" width="528" height="380" rx="37" fill="#E3F3EB" stroke="none" stroke-width="0"/>
+    <rect x="47" y="210" width="62" height="48" rx="24" fill="#14685D" stroke="none" stroke-width="0"/>
+    <text x="78.0" y="243" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="27.00" font-weight="bold" text-anchor="middle">§ 4</text>
+    <text x="129" y="244" fill="#0C1936" font-family="Georgia, serif" font-size="35.00" font-weight="bold" text-anchor="start">Compiler guidance</text>
+    <rect x="47" y="276" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="72" cy="303" r="4.5" fill="#14685D" stroke="none" stroke-width="0"/>
+    <text x="90" y="312" fill="#0C1936" font-family="Arial, sans-serif" font-size="31.00" font-weight="normal" text-anchor="start">Incremental parsing</text>
+    <rect x="47" y="343" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="72" cy="370" r="4.5" fill="#14685D" stroke="none" stroke-width="0"/>
+    <text x="90" y="379" fill="#0C1936" font-family="Arial, sans-serif" font-size="29.99" font-weight="normal" text-anchor="start">Repository-aware static analysis</text>
+    <rect x="47" y="410" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="72" cy="437" r="4.5" fill="#14685D" stroke="none" stroke-width="0"/>
+    <text x="90" y="446" fill="#0C1936" font-family="Arial, sans-serif" font-size="31.00" font-weight="normal" text-anchor="start">Type-constrained decoding</text>
+    <rect x="47" y="477" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="72" cy="504" r="4.5" fill="#14685D" stroke="none" stroke-width="0"/>
+    <text x="90" y="513" fill="#0C1936" font-family="Arial, sans-serif" font-size="31.00" font-weight="normal" text-anchor="start">Feedback on partial programs</text>
+  </g>
+  <g id="decoding-and-search">
+    <rect x="1219" y="188" width="528" height="380" rx="37" fill="#FDF0D8" stroke="none" stroke-width="0"/>
+    <rect x="1239" y="210" width="62" height="48" rx="24" fill="#915700" stroke="none" stroke-width="0"/>
+    <text x="1270.0" y="243" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="27.00" font-weight="bold" text-anchor="middle">§ 5</text>
+    <text x="1321" y="244" fill="#0C1936" font-family="Georgia, serif" font-size="35.00" font-weight="bold" text-anchor="start">Decoding and search</text>
+    <rect x="1239" y="276" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="1264" cy="303" r="4.5" fill="#915700" stroke="none" stroke-width="0"/>
+    <text x="1282" y="312" fill="#0C1936" font-family="Arial, sans-serif" font-size="31.00" font-weight="normal" text-anchor="start">Filter candidate tokens</text>
+    <rect x="1239" y="343" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="1264" cy="370" r="4.5" fill="#915700" stroke="none" stroke-width="0"/>
+    <text x="1282" y="379" fill="#0C1936" font-family="Arial, sans-serif" font-size="31.00" font-weight="normal" text-anchor="start">Estimate future validity</text>
+    <rect x="1239" y="410" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="1264" cy="437" r="4.5" fill="#915700" stroke="none" stroke-width="0"/>
+    <text x="1282" y="446" fill="#0C1936" font-family="Arial, sans-serif" font-size="31.00" font-weight="normal" text-anchor="start">Backtrack to an earlier prefix</text>
+    <rect x="1239" y="477" width="488" height="54" rx="25" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <circle cx="1264" cy="504" r="4.5" fill="#915700" stroke="none" stroke-width="0"/>
+    <text x="1282" y="513" fill="#0C1936" font-family="Arial, sans-serif" font-size="31.00" font-weight="normal" text-anchor="start">Explore multiple branches</text>
+  </g>
+  <g id="central-question">
+    <circle cx="887" cy="391" r="156" fill="#FFFFFF" stroke="#DDE2EF" stroke-width="3"/>
+    <path d="M 784 264 A 164 164 0 0 1 990 264" fill="none" stroke="#B6C5EF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 762 287 A 164 164 0 0 0 762 495" fill="none" stroke="#A7D6C8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 1012 287 A 164 164 0 0 1 1012 495" fill="none" stroke="#E8C782" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 784 518 A 164 164 0 0 0 990 518" fill="none" stroke="#CDBAE3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="887" cy="227" r="6.3" fill="#445592" stroke="none" stroke-width="0"/>
+    <circle cx="724" cy="391" r="6.3" fill="#14685D" stroke="none" stroke-width="0"/>
+    <circle cx="1050" cy="391" r="6.3" fill="#915700" stroke="none" stroke-width="0"/>
+    <circle cx="887" cy="555" r="6.3" fill="#624985" stroke="none" stroke-width="0"/>
+    <path d="M 868.15 294.5 l -17.4 14.5 l 17.4 14.5 M 905.85 294.5 l 17.4 14.5 l -17.4 14.5 M 894.25 282.9 L 879.75 335.1" fill="none" stroke="#445592" stroke-width="5.365" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="887" y="380" fill="#0C1936" font-family="Georgia, serif" font-size="32.88" font-weight="bold" text-anchor="middle">Compiler-guided</text>
+    <text x="887" y="434" fill="#0C1936" font-family="Georgia, serif" font-size="34.27" font-weight="bold" text-anchor="middle">code generation</text>
+    <rect x="788" y="455" width="198" height="44" rx="21" fill="#E9EEFA" stroke="none" stroke-width="0"/>
+    <text x="887" y="486" fill="#445592" font-family="Consolas, monospace" font-size="32.00" font-weight="bold" text-anchor="middle">renderId(n</text>
+  </g>
+  <g id="evidence">
+    <rect x="265" y="604" width="1244" height="149" rx="34" fill="#F1EBF8" stroke="none" stroke-width="0"/>
+    <rect x="296" y="626" width="126" height="48" rx="24" fill="#624985" stroke="none" stroke-width="0"/>
+    <text x="359.0" y="659" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="27.00" font-weight="bold" text-anchor="middle">§§ 6–7</text>
+    <text x="442" y="660" fill="#0C1936" font-family="Georgia, serif" font-size="39.00" font-weight="bold" text-anchor="start">Case study and evidence</text>
+    <rect x="297" y="689" width="574" height="46" rx="22" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <text x="317" y="721" fill="#624985" font-family="Arial, sans-serif" font-size="25.00" font-weight="bold" text-anchor="start">§ 6</text>
+    <path d="M 379 701 L 379 722" fill="none" stroke="#C5B6D6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="398" y="721" fill="#0C1936" font-family="Arial, sans-serif" font-size="30.00" font-weight="normal" text-anchor="start">Seven TypeScript cases</text>
+    <rect x="902" y="689" width="574" height="46" rx="22" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+    <text x="922" y="721" fill="#624985" font-family="Arial, sans-serif" font-size="25.00" font-weight="bold" text-anchor="start">§ 7</text>
+    <path d="M 984 701 L 984 722" fill="none" stroke="#C5B6D6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1003" y="721" fill="#0C1936" font-family="Arial, sans-serif" font-size="30.00" font-weight="normal" text-anchor="start">Published evaluations</text>
+  </g>
+  <g id="implications">
+    <rect x="320" y="781" width="1134" height="79" rx="33" fill="#E9EEFA" stroke="none" stroke-width="0"/>
+    <rect x="343" y="796" width="123" height="48" rx="24" fill="#445592" stroke="none" stroke-width="0"/>
+    <text x="404.5" y="829" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="27.00" font-weight="bold" text-anchor="middle">§§ 8–9</text>
+    <text x="486" y="830" fill="#0C1936" font-family="Georgia, serif" font-size="33.90" font-weight="bold" text-anchor="start">Design implications and conclusion</text>
+  </g>
+</svg>

@@ -1,0 +1,265 @@
+\documentclass[manuscript,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{graphicx}
+
+% Center the ACM manuscript text block for the electronic course report.
+\geometry{hmarginratio=1:1}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\lstset{
+  basicstyle=\small\ttfamily,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=lines,
+  framesep=5pt,
+  aboveskip=.6\baselineskip,
+  belowskip=.6\baselineskip,
+  captionpos=b
+}
+
+\title[From Grammar to Types]{From Grammar to Types:\texorpdfstring{\\}{ }How Compilers Guide Language Models Toward Compilable Code}
+\author{***}
+\author{***}
+\author{***}
+\affiliation{
+  \institution{Southern University of Science and Technology}
+  \city{Shenzhen}
+  \country{China}
+}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+A language model can generate a call that parses but passes a number where a string is required. During decoding, the challenge is deciding whether the unfinished argument can still satisfy the expected type. This survey compares the checks, intervention points, and model interfaces of four approaches spanning incremental parsing, repository-aware static analysis, type-aware completion, and compiler diagnostics on partial programs. Seven TypeScript cases distinguish syntactic validity, name resolution, type correctness, and the intended result. Prior evaluations report gains in compilation success. The TypeScript synthesis study also reports a gain in functional test pass rate. The language rules determine what a check can guarantee, and its timing determines how much generation work it can save or repeat.
+\end{abstract}
+
+\keywords{constrained decoding, type systems, incremental parsing, compiler feedback, code generation}
+
+\maketitle
+
+\section{Introduction}
+
+A generator can produce \lstinline|renderId(n)| when \lstinline|renderId| expects a string and \lstinline|n| is a number. The call parses, but the type checker rejects it. The earlier prefix \lstinline|renderId(n| still admits the continuation \lstinline|.toString())|. Treating the unfinished argument as a complete numeric expression would discard that valid path. Compiling the full file would detect the mismatch after the model had generated code it might then have to revise. The useful question during decoding is whether the current prefix still admits a valid completion.
+
+The answer depends on which language rules the generator can check. An incremental parser tracks syntactic structure. Name resolution and repository analysis identify visible declarations and members. A type-aware completion engine checks whether an unfinished expression can meet the type expected by its context. An existing compiler can also diagnose a partial program once it has been prepared for analysis. These mechanisms support interventions from rejecting a candidate before emission to revising a prefix after a diagnostic. Figure~\ref{fig:survey-overview} links the checks that compilers provide to the choices those checks enable during decoding.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/00-survey-overview.pdf}
+\caption{Survey overview. Prefix viability frames the discussion of compiler checks and decoding strategies. The TypeScript case study and published evaluations inform the design implications.}
+\Description{A reading map that links prefix viability to compiler checks and search strategies. The TypeScript case study and published evaluations lead to design implications and the conclusion.}
+\label{fig:survey-overview}
+\end{figure}
+
+\section{Scope and Comparison Method}
+
+This survey covers inference-time guidance for autoregressive generation of source code and structured queries. The studies span incremental parsing for Structured Query Language (SQL), type-aware decoding for TypeScript, and compiler feedback on partial Rust programs~\cite{scholak2021picard,mundler2025type,mundler2026generative}. We selected studies with distinct checks, intervention points, or search policies. Sampling and backtracking enter the comparison when they change how a generator uses compiler information.
+
+We compare the property checked, the intervention point, the model interface, and the outcome measured. A program is \emph{compilable} if a specified toolchain accepts it in the stated project context. The SQL studies use query validity and execution metrics. We interpret each evaluation against its own baseline under the study's task, model, and budget. Section~\ref{sec:case} illustrates the checks on TypeScript variants that share the same declarations and task.
+
+\section{Prefix Viability}
+\label{sec:prefix}
+
+Let \(L\) contain the complete outputs that satisfy a constraint, \(x\) be the current text prefix, and \(t\) be the text of a candidate model token. The candidate remains viable if some suffix completes the extended prefix.
+\begin{equation}
+  \operatorname{viable}_{L}(x,t)
+  \quad\Longleftrightarrow\quad
+  \exists s \;\; xts \in L .
+  \label{eq:viability}
+\end{equation}
+The suffix \(s\) may be empty. The decoder can end generation when \(x\) itself belongs to \(L\). A grammar defines \(L\) through syntactic rules. Under a type constraint, membership also depends on a type environment \(\Gamma\) containing declarations in scope and their types. If the surrounding context expects type \(\tau\), the decoder asks whether the expression can finish with a term assignable to \(\tau\) under \(\Gamma\).
+
+A model token can contain part of an identifier or enough characters to finish the identifier and close a call. The checker therefore evaluates the full text added by the token. A fragment of a member name can still become a valid reference. In the running example, the closing parenthesis fixes the argument, so the checker can judge its type against the parameter. Parser state identifies this grammatical boundary, and the expected type determines what the call accepts at that boundary.
+
+Equation~\ref{eq:viability} states the ideal check. In practice, the language fragment and the search bound determine which viable prefixes a completion engine recognizes. A compiler run on raw partial text may report a missing construct that a suffix can supply. Figure~\ref{fig:prefix-branches} illustrates this distinction. Closing the call with the bare number produces a type error. Extending the argument can yield the required string.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.89\linewidth,trim=0bp 4bp 0bp 2bp,clip]{figures/02-prefix-branches.pdf}
+\caption{Continuations of one TypeScript call. Closing after \texttt{n} gives a type error. Both \texttt{n.toString()} and \texttt{"0"} satisfy the string parameter, and the former yields the intended result.}
+\Description{A prefix tree for renderId. The branch with n has two outcomes: closing the call immediately gives a type error, and appending toString gives the intended result. The branch with the string zero passes type checking but fails the behavioral test.}
+\label{fig:prefix-branches}
+\end{figure}
+
+\section{Compiler Guidance During Generation}
+\label{sec:methods}
+
+\subsection{Incremental Parsing}
+
+An incremental parser carries lexical and grammatical state across candidate continuations. It can reject \lstinline|renderId(,)| as soon as the comma appears where the grammar requires an expression. PICARD applies this check to high-scoring tokens during beam search~\cite{scholak2021picard}. Its most restrictive configuration also uses schema and query-structure guards, making admissibility depend on the database as well as the grammar. Beam width and the candidate budget govern which branches the decoder can keep when the checked continuations fail.
+
+Synchromesh uses domain-specific completion engines for SQL, Vega-Lite, and SMCalFlow~\cite{poesia2022synchromesh}. The engines encode scope, typing, or contextual rules. A separate retrieval component supplies relevant in-context examples. Retrieval shapes which candidates the model proposes, while the completion engine determines which candidates the decoder can accept.
+
+\subsection{Repository-Aware Static Analysis}
+
+Repository context becomes useful when a completion refers to an import, class, or inherited member declared elsewhere. The monitor of Agrawal et al.\ queries static analysis at program points where that information can guide generation~\cite{agrawal2023monitor}. At a member access, it uses the receiver type and repository declarations to constrain subsequent token selection. If several classes define methods with overlapping names, it limits the choice to members available on the receiver, even when the declaration lies in another file.
+
+After \lstinline|n.|, a member check admits \lstinline|toString| and rules out \lstinline|trim| for a number. A valid member can still return a type the enclosing call rejects. Checking that return value against the outer parameter requires the monitor to track the expected type as well. A monitor concentrates analysis at informative points, and those points define its coverage.
+
+\subsection{Type-Constrained Decoding}
+
+M{\"u}ndler et al.\ track type environments and expected types in prefix automata~\cite{mundler2025type}. Their completion engine searches for expressions that can supply a value of the expected type. The argument to \lstinline|renderId| must be a \lstinline|string|. With \lstinline|n: number| in scope, a string-producing method can still complete the argument. Closing the call with the bare \lstinline|n| commits to a type mismatch.
+
+An unfinished expression can fit several syntactic productions and acquire its final type as more input arrives. The decoder therefore keeps possible paths through syntax and typing. The study formalizes the method for a simply typed core and implements it for a subset of TypeScript with bounded type-inhabitation search.
+
+\subsection{Compiler Feedback on Partial Programs}
+
+M{\"u}ndler-Sasahara et al.\ use a \emph{sealor} to prepare unfinished Rust code for an existing compiler~\cite{mundler2026generative}. The transformation fills or encloses incomplete constructs so the system can relate selected diagnostics to the original prefix. If a diagnostic establishes that no suffix can repair the current prefix, the system can interrupt generation and send the model the diagnostic and a prefix from which to resume. This intervention needs a streaming text interface and can work without exposing token selection.
+
+The preprint proves properties for a Rust-like core and evaluates a Rust implementation that combines partial parsing with the compiler. A checkpoint policy determines when to compile and how much of the prefix to retain after a diagnostic. Frequent checks can repeat analysis while a fragment is incomplete. Waiting for the full file gives an established error time to affect later code. Checkpoints balance analysis work against how far generation can proceed before repair.
+
+\begin{table}[!htbp]
+\caption{Compiler-guided interventions and their required access. The supported language rules and visible project context determine the strength of each check.}
+\label{tab:interventions}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}L{.20\linewidth}L{.22\linewidth}Y Y@{}}
+\toprule
+Mechanism & Program information & Intervention & Required access \\
+\midrule
+Incremental parsing & Lexer and parser state & Reject a candidate that cannot lead to an accepted parse. & Candidate selection and an incremental parser \\
+Repository monitor & Receiver type and repository declarations & Narrow member choices at a monitored program point. & Candidate selection at monitored points and repository analysis \\
+Type-aware completion & Type environment and expected type & Keep candidates with a supported well-typed continuation. & Candidate selection and a type-aware completion engine \\
+Partial compilation & Diagnostics from prepared partial code & Interrupt at a checked prefix and request a revision. & Text generation and access to a compiler \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Constraint Checking and Search}
+
+Table~\ref{tab:interventions} maps each check to an available intervention. The search policy determines which prefix to expand or revisit. Rejecting a token before emission lets the decoder choose another candidate at the same position. A later diagnostic can send the decoder back to an earlier prefix. IterGen uses grammar-symbol positions to revisit the relevant part of an output after a semantic check~\cite{ugare2025itergen}. TreeCoder represents decoding as search over a prefix tree and varies the expansion policy and constraint modules independently~\cite{princis2026treecoder}. This design allows comparisons that hold either the checker or the search policy fixed.
+
+A token mask can change the probability assigned to complete outputs. For a complete-output constraint \(L\), the ideal next-token distribution conditioned on eventual membership in \(L\) assigns mass proportional to
+\begin{equation}
+  \Pr(t \mid x)\Pr(\text{eventual output belongs to }L\mid xt).
+  \label{eq:conditioning}
+\end{equation}
+A local mask preserves the relative probabilities of viable next tokens. Conditioning on a valid complete output also weights each token by the probability of a valid suffix. Suppose two viable candidates have next-token probabilities \(0.6\) and \(0.4\) and valid-completion probabilities \(0.1\) and \(0.9\). Masking preserves the ratio \(0.6{:}0.4\). Conditioning gives \(0.06{:}0.36\), so the second candidate receives six times the weight of the first. Park et al.\ study this effect for grammar constraints and estimate future validity through sampling~\cite{park2024grammaraligned}.
+
+The point of intervention changes where the work occurs (Figure~\ref{fig:feedback-timing}). Token filtering adds constraint queries and can prune an invalid branch before generating its suffix. Checkpoint feedback reuses a compiler and can require another model call after an interruption. Branch search can recover alternatives that greedy decoding would abandon, while storing or reconstructing more states. Counts of tool calls and model calls, together with elapsed time, help identify the dominant cost.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.94\linewidth,trim=0bp 8bp 0bp 21bp,clip]{figures/03-feedback-timing.pdf}
+\caption{Intervention points during and after generation. Token filtering rejects candidates before emission. Checkpoint feedback can resume from an earlier prefix. Post-generation feedback compiles the completed file before requesting repairs.}
+\Description{Three horizontal lanes show when interventions act. Token filtering rejects a candidate at a token position. Checkpoint feedback compiles a partial prefix and can return to an earlier position. Post-generation feedback compiles the full file and can request repair. Line lengths illustrate order rather than duration.}
+\label{fig:feedback-timing}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\section{A TypeScript Case Study}
+\label{sec:case}
+
+All seven variants use the same declarations. The candidate expression initializes \lstinline|out|. The task is to render the value of \lstinline|n| as \lstinline|"ID-17"|. Figure~\ref{fig:checking-layers} separates the static checks from the behavioral test used in our running example.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.96\linewidth,trim=0bp 24bp 0bp 40bp,clip]{figures/01-checking-layers.pdf}
+\caption{Checks on generated code. Parsing, name resolution, and type checking use information available before execution. A behavioral test compares the observed result with the task requirement.}
+\Description{Four illustrated stages read from left to right. Syntax checks for an accepted parse, names for visible declarations, types for an assignable expression, and behavior for the required result. The first three stages share a Static checks panel, and Behavior sits in a separate Execution panel.}
+\label{fig:checking-layers}
+\end{figure}
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[caption={Fixed declarations used for all TypeScript checks.},label={lst:declarations}]
+function renderId(id: string): string {
+  return "ID-" + id;
+}
+const n: number = 17;
+\end{lstlisting}
+\end{minipage}
+
+We checked each variant in a separate file with TypeScript 5.9.3, \lstinline|strict| checking, an ES2020 target, and emission disabled. We collected syntactic diagnostics, then collected semantic diagnostics for files that parsed. We transpiled the two variants that passed both checks, ran them under Node.js 24.18.0, and compared \lstinline|out| with the expected string. Table~\ref{tab:case} gives the first diagnostic or the observed result for each variant.
+
+\begin{table}[!htbp]
+\caption{Compiler diagnostics and execution results for the initializer of \texttt{out}. The behavioral test expects \texttt{"ID-17"}. Dashes mark stages that were skipped.}
+\label{tab:case}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}L{.33\linewidth}L{.19\linewidth}L{.19\linewidth}Y@{}}
+\toprule
+Initializer & Parser & Static analysis & Behavioral test \\
+\midrule
+\lstinline|renderId(n| & TS1005 & --- & --- \\
+\lstinline|renderId(,)| & TS1135 & --- & --- \\
+\lstinline|renderId(label)| & Pass & TS2304 & --- \\
+\lstinline|renderId(n.trim())| & Pass & TS2339 & --- \\
+\lstinline|renderId(n)| & Pass & TS2345 & --- \\
+\lstinline|renderId("0")| & Pass & Pass & \texttt{ID-0} (fail) \\
+\lstinline|renderId(n.toString())| & Pass & Pass & \texttt{ID-17} (pass) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The first two rows distinguish viable prefixes from syntax errors that require an edit (Equation~\ref{eq:viability}). Appending \lstinline|.toString())| completes the first row despite its diagnostic as a file. The misplaced comma in the second row requires an edit to text already generated. The next three calls parse, but static analysis rejects them for different reasons. Name resolution cannot find \lstinline|label|, the numeric receiver has no \lstinline|trim| member, and the bare number is incompatible with the string parameter.
+
+Both remaining calls pass syntax and type checking. The literal \lstinline|"0"| yields \lstinline|"ID-0"|, while converting \lstinline|n| to a string yields the required \lstinline|"ID-17"|. The behavioral assertion distinguishes these statically accepted results. The fixed variants isolate the checks a decoder can apply to a proposed continuation.
+
+\Needspace{6\baselineskip}
+\section{Evidence from Prior Evaluations}
+\label{sec:evidence}
+
+The studies report higher SQL execution accuracy and fewer compilation failures in Java, TypeScript, and Rust (Table~\ref{tab:evidence}).
+
+\begin{table}[!htbp]
+\caption{Within-study results for compiler-guided generation. Each row uses the original study's models, tasks, metrics, and baseline.}
+\label{tab:evidence}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}L{.24\linewidth}Y@{}}
+\toprule
+Work and venue & Task & Within-study finding \\
+\midrule
+PICARD~\cite{scholak2021picard}, EMNLP 2021 & Spider text-to-SQL & T5-3B test execution accuracy increased from 70.1\% to 75.1\% with parsing and guards. \\
+Monitor-guided decoding~\cite{agrawal2023monitor}, NeurIPS 2023 & Java repository method completion & A type-consistent member-access monitor improved compilation rates and agreement with reference completions. \\
+Type-constrained decoding~\cite{mundler2025type}, PLDI 2025 & TypeScript synthesis and translation on HumanEval and MBPP & Compilation errors fell by 75.3\% on HumanEval and 52.1\% on MBPP relative to unconstrained decoding. \\
+TreeCoder~\cite{princis2026treecoder}, PLDI 2026 & Python, SQL, and Rust generation & On translated MBPP, the compilation rate rose from 63.8\% to 88.3\% when best-first search used the Rust analyzer. \\
+Generative compilation~\cite{mundler2026generative}, arXiv preprint, 2026 & Rust repository translation and API migration & Mean compiler error rate was 65.9\% without feedback, 20.7\% with feedback after generation, and 13.1\% with feedback during generation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On Spider, PICARD compares T5-3B with database contents using beam size four~\cite[Table~1]{scholak2021picard}. The improvement reflects the combination of parsing and schema guards. The Java study tests repository context in method completion, where a receiver may be declared in another file~\cite{agrawal2023monitor}. TreeCoder holds the model and best-first search policy fixed while adding the Rust analyzer~\cite[Table~10]{princis2026treecoder}. The higher compilation rate in Table~\ref{tab:evidence} comes with an increase in mean runtime from 4.7 to 21.4 seconds per instance.
+
+Type-constrained TypeScript decoding reduces compilation errors relative to unconstrained generation~\cite[Sections~5.2--5.3]{mundler2025type}. The syntax-only comparator estimates the errors that syntax filtering could remove by counting syntax errors in unconstrained outputs. The authors also report a 3.5\% average relative gain in single-sample test pass rate for synthesis. Relative to unconstrained generation, median per-instance synthesis latency rose by an average of 39.1\% on HumanEval and 52.1\% on Mostly Basic Programming Problems (MBPP) across the evaluated models.
+
+The Rust preprint compares feedback timings with the same compiler~\cite[Section~7.2]{mundler2026generative}. Adding feedback during generation to a workflow with post-generation feedback reduced the mean compiler-error rate from 20.7\% to 13.1\%. The study also reports lower average runtime overhead for early feedback than for repeated feedback on completed files, consistent with stopping invalid branches earlier.
+
+\section{Design and Evaluation Implications}
+
+\subsection{Match the Interface to the Check}
+
+Token-level control lets a decoder apply grammar and type constraints before emitting text. A streaming interface lets the system pause at compiler checkpoints and use diagnostics to request revisions. In either design, the final build applies the complete toolchain with the project's imports, dependencies, compiler options, and source tree. Using the same context during generation keeps the checker's judgments aligned with the build.
+
+Choose the check at the point where the relevant information becomes available. Repository lookup helps at identifier and member-access boundaries. An expected type can constrain the expression being completed. Partial compilation can cover larger scopes or rules outside the completion engine's supported fragment. The TypeScript calls show how these choices arise within a single expression.
+
+\subsection{Measure Where the Benefit Appears}
+
+To isolate an intervention, hold the model, prompts, compiler version, project context, and task set fixed. With token-level control, compare unconstrained generation, grammar filtering, and type-aware filtering. To compare feedback timing, use the same compiler for checks during and after generation. Report the sampling or retry budget in each condition so the comparison accounts for how many candidates each method can try.
+
+Report syntax acceptance, compilation success, and functional test pass rate as separate outcomes, following Table~\ref{tab:case}. Group diagnostic counts by category to see which errors a check reduces. Record checks per completion, retries, generated tokens, and wall-clock latency to distinguish the cost of checking from the generation work it saves. Replay prefixes of verified solutions in the same environment to detect false rejections introduced by the check's rule coverage or search bounds.
+
+\Needspace{8\baselineskip}
+\section{Conclusion}
+
+Prefix viability connects compiler checks to decoding decisions. A decoder with token-level access can filter candidates before emission. With access to streaming text, a system can interrupt generation at compiler checkpoints and revise a prefix. The TypeScript cases distinguish a viable prefix, a compilable program, and a program that meets the task requirement. These distinctions guide which check to apply and how to evaluate its cost against the generation work it can save.
+
+\newpage
+
+\Needspace{6\baselineskip}
+\section*{Large Language Model Use Declaration}
+
+OpenAI Codex and Anthropic Claude assisted with locating additional literature and related materials, polishing the English, refining the figures, and checking the layout.
+% Update this declaration to reflect actual use through the final submission.
+
+\bibliographystyle{ACM-Reference-Format}
+\Needspace{8\baselineskip}
+\bibliography{references}
+
+\end{document}
